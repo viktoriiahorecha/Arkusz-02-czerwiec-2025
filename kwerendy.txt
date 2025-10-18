@@ -1,0 +1,8 @@
+Kwerenda 1:
+select MIN(priorytet) from notatki where Osoby_id=3;
+Kwerenda 2:
+Select nazwa, priorytet from notatki where nazwa like '%na%';
+Kwerenda 3:
+select imie, nazwa from notatki inner join osoby on notatki.Osoby_id=osoby.id where priorytet=5;
+Kwerenda 4:
+SELECT imie, COUNT(Osoby_id) from notatki inner join osoby on notatki.Osoby_id=osoby.id GROUP by Osoby_id;

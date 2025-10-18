@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styl.css">
+    <title>Planer zadań</title>
+</head>
+<body>
+    <aside>
+        <img src="obraz.jpg" alt="notatki">
+    </aside>
+    <header>
+        <h2>Moje zadania</h2>
+    </header>
+    <nav>
+        <input type="text" placeholder="Dodaj zadanie...">
+        <button type="button" onclick="dodaj()">Dodaj</button>
+    </nav>
+    <main>
+        <ul>
+            <li>Wyprowadzić psa <button type="button" class="one" onclick="wykonane(this)">Wykonane</button></li>
+            <li>Gimnastyka<button type="button" class="one" onclick="wykonane(this)">Wykonane</button></li>
+            <li>Zakupy<button type="button" class="one" onclick="wykonane(this)">Wykonane</button></li>
+            <li>Spacer z kumplem<button type="button" class="one" onclick="wykonane(this)">Wykonane</button></li>
+            <li>Odrabianie lekcji z młodszą siostrą<button type="button" class="one" onclick="wykonane(this)">Wykonane</button></li>
+            <li>Projekt na geografię<button type="button" class="one" onclick="wykonane(this)">Wykonane</button></li>
+        </ul>
+        <script>
+        function wykonane(clickedButton){
+            const wykonane = clickedButton.parentElement
+            wykonane.style = "text-decoration: line-through"
+        }          
+        function dodaj() {
+            const lista = document.querySelector("ul");
+            const zadanie = document.querySelector("input");
+            let nowyElementListy = document.createElement("li");
+            nowyElementListy.innerHTML = zadanie.value + "<button type='button' class='one' onclick='wykonane(this)'>Wykonane</button>";
+            lista.appendChild(nowyElementListy);
+        }
+        </script>
+    </main>
+    <footer>
+        <h3>Notatki: 000 000 000</h3>
+    </footer>
+</body>
+</html>
